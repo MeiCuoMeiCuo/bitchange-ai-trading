@@ -1,0 +1,100 @@
+mode = "paper"
+starting_equity = 1000.0
+base_exchange = "BINANCE"
+symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
+data_exchanges = ["BINANCE", "OKX", "BYBIT"]
+
+[risk]
+max_leverage = 5
+max_risk_per_trade_fraction = 0.006
+use_kelly = true
+kelly_fraction = 0.25
+max_kelly_risk_per_trade = 0.015
+max_correlated_notional_fraction = 0.5
+max_consecutive_losses = 4
+cooldown_after_losses_seconds = 14400
+max_margin_fraction_per_trade = 0.12
+max_total_margin_fraction = 0.6
+max_daily_loss_fraction = 0.03
+min_confidence = 0.60
+max_slippage_pct = 0.0018
+allow_short = true
+allow_pyramiding = false
+
+[strategy]
+min_edge = 0.00055
+min_signal_confidence = 0.60
+target_reward_risk = 2.0
+volatility_stop_multiplier = 3.2
+min_stop_loss_pct = 0.006
+max_stop_loss_pct = 0.040
+opportunity_scoring_enabled = true
+min_opportunity_score = 68.0
+tier_a_opportunity_score = 82.0
+tier_b_opportunity_score = 74.0
+tier_c_opportunity_score = 68.0
+tier_a_risk_multiplier = 0.95
+tier_b_risk_multiplier = 0.72
+tier_c_risk_multiplier = 0.45
+breakeven_after_r = 0.8
+breakeven_buffer_pct = 0.001
+trailing_after_r = 1.2
+trailing_distance_r = 0.9
+exit_if_no_profit_after_seconds = 1800
+no_profit_buffer_pct = 0.001
+stop_loss_cooldown_seconds = 1800
+reverse_after_loss_cooldown_seconds = 1800
+reverse_after_loss_confidence_boost = 0.10
+reverse_after_loss_min_trend_strength = 0.82
+loss_risk_scale_per_loss = 0.50
+min_loss_risk_multiplier = 0.25
+loss_risk_recovery_seconds = 1800
+exhaustion_guard_enabled = true
+exhaustion_return_10 = 0.08
+exhaustion_rebound_return_1 = 0.003
+exhaustion_range_edge = 0.25
+exhaustion_min_volatility = 0.012
+edge_reversal_guard_enabled = true
+edge_reversal_return_10 = 0.018
+edge_reversal_opposite_return_1 = 0.002
+edge_reversal_range_edge = 0.82
+edge_reversal_min_volatility = 0.0025
+edge_reversal_bypass_score = 92.0
+edge_reversal_risk_multiplier = 0.35
+default_max_hold_seconds = 3600
+
+[sentiment]
+enabled = true
+period = "5m"
+limit = 1
+refresh_seconds = 60
+require_data = false
+min_alignment_score = 0.05
+strong_signal_confidence = 0.76
+max_abs_funding_rate = 0.0025
+max_crowded_long_account = 0.74
+min_crowded_short_account = 0.26
+
+[universe]
+enabled = true
+source_exchange = "BINANCE"
+quote_asset = "USDT"
+top_n = 5
+candidate_pool_size = 35
+min_quote_volume = 50000000.0
+min_data_sources = 2
+exclude_symbols = ["USDCUSDT", "BUSDUSDT", "TUSDUSDT", "FDUSDUSDT"]
+
+[simulation]
+steps = 120
+interval_seconds = 30
+warmup_steps = 5
+close_open_positions_on_end = true
+seed = 42
+initial_prices = {}
+fee_rate = 0.0004
+
+[execution]
+taker_slippage_bps = 5.0
+maker_slippage_bps = 1.0
+stop_gap_bps = 8.0

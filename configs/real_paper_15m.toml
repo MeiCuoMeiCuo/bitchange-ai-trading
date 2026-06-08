@@ -1,0 +1,50 @@
+mode = "paper"
+starting_equity = 10000.0
+base_exchange = "BINANCE"
+symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
+data_exchanges = ["BINANCE", "OKX", "BYBIT"]
+
+[risk]
+max_leverage = 4
+max_risk_per_trade_fraction = 0.0015
+max_margin_fraction_per_trade = 0.06
+max_total_margin_fraction = 0.18
+max_daily_loss_fraction = 0.01
+min_confidence = 0.60
+max_slippage_pct = 0.0015
+allow_short = true
+allow_pyramiding = false
+
+[strategy]
+min_edge = 0.0005
+min_signal_confidence = 0.60
+target_reward_risk = 1.6
+volatility_stop_multiplier = 2.2
+min_stop_loss_pct = 0.003
+max_stop_loss_pct = 0.025
+breakeven_after_r = 0.8
+breakeven_buffer_pct = 0.0005
+trailing_after_r = 1.2
+trailing_distance_r = 0.9
+exit_if_no_profit_after_seconds = 0
+no_profit_buffer_pct = 0.0
+default_max_hold_seconds = 600
+
+[universe]
+enabled = true
+source_exchange = "BINANCE"
+quote_asset = "USDT"
+top_n = 5
+candidate_pool_size = 25
+min_quote_volume = 50000000.0
+min_data_sources = 2
+exclude_symbols = ["USDCUSDT", "BUSDUSDT", "TUSDUSDT", "FDUSDUSDT"]
+
+[simulation]
+steps = 60
+interval_seconds = 12
+warmup_steps = 5
+close_open_positions_on_end = true
+seed = 42
+initial_prices = {}
+fee_rate = 0.0004

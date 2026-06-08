@@ -1,0 +1,29 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local tooling
+.venv/
+venv/
+.claude/
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Generated research, paper-trading, and live-trading output
+runs/*
+!runs/.gitkeep
+
+# Build output and package metadata
+dist/
+build/
+*.egg-info/
+
+# OS/editor noise
+.DS_Store

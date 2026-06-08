@@ -1,0 +1,339 @@
+{
+  "model_type": "lightgbm_multiclass_direction",
+  "feature_names": [
+    "return_1",
+    "return_3",
+    "return_10",
+    "ewma_volatility",
+    "trend_strength",
+    "trend_quality",
+    "whipsaw_score",
+    "range_position",
+    "order_book_imbalance",
+    "cross_exchange_spread",
+    "max_spread_pct",
+    "log_quote_volume",
+    "bar_range_pct",
+    "bar_body_pct",
+    "upper_wick_pct",
+    "lower_wick_pct",
+    "symbol_BTCUSDT",
+    "symbol_ETHUSDT",
+    "symbol_SOLUSDT",
+    "meta_direction",
+    "meta_confidence",
+    "meta_expected_return_aligned",
+    "meta_prob_edge_aligned",
+    "meta_return_1_aligned",
+    "meta_return_3_aligned",
+    "meta_return_10_aligned",
+    "meta_ewma_volatility",
+    "meta_trend_strength",
+    "meta_trend_quality",
+    "meta_whipsaw_score",
+    "meta_range_position_directional",
+    "meta_order_book_imbalance_aligned",
+    "meta_cross_exchange_spread_aligned",
+    "meta_max_spread_pct",
+    "meta_stop_loss_pct",
+    "meta_take_profit_pct",
+    "meta_reward_risk",
+    "meta_opportunity_score",
+    "meta_open_interest_change_pct",
+    "meta_funding_rate_aligned",
+    "meta_global_lsr_crowding_aligned",
+    "meta_top_position_crowding_aligned",
+    "meta_taker_flow_aligned",
+    "meta_liquidation_imbalance_aligned",
+    "meta_liquidation_pressure"
+  ],
+  "feature_count": 45,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "interval": "5m",
+  "training_start": "2025-11-27T06:28:11.514000+00:00",
+  "training_end": "2026-05-26T06:28:11.514000+00:00",
+  "days": 180,
+  "horizon_bars": 6,
+  "horizon_minutes": 30.0,
+  "label_threshold": 0.006,
+  "label_definition": {
+    "1": "future_6_bar_return > 0.006",
+    "-1": "future_6_bar_return < -0.006",
+    "0": "otherwise"
+  },
+  "label_map": {
+    "-1": 0,
+    "0": 1,
+    "1": 2
+  },
+  "class_counts": {
+    "-1": 8876,
+    "0": 138119,
+    "1": 8327
+  },
+  "samples": 155322,
+  "folds": [
+    {
+      "fold": 1,
+      "train_rows": 124185,
+      "valid_rows": 31065,
+      "valid_start": "2025-11-27T11:34:59.999000+00:00",
+      "valid_end": "2026-01-02T10:24:59.999000+00:00",
+      "auc_by_class": {
+        "-1": 0.7461102139294217,
+        "0": 0.7894913668048419,
+        "1": 0.7513474330714043
+      },
+      "macro_ovr_auc": 0.7623163379352226
+    },
+    {
+      "fold": 2,
+      "train_rows": 124167,
+      "valid_rows": 31065,
+      "valid_start": "2026-01-02T10:29:59.999000+00:00",
+      "valid_end": "2026-02-07T09:19:59.999000+00:00",
+      "auc_by_class": {
+        "-1": 0.7408429980537092,
+        "0": 0.8261569885355128,
+        "1": 0.7681224349735867
+      },
+      "macro_ovr_auc": 0.7783741405209362
+    },
+    {
+      "fold": 3,
+      "train_rows": 124167,
+      "valid_rows": 31065,
+      "valid_start": "2026-02-07T09:24:59.999000+00:00",
+      "valid_end": "2026-03-15T08:14:59.999000+00:00",
+      "auc_by_class": {
+        "-1": 0.625809125543163,
+        "0": 0.6898839991581165,
+        "1": 0.653223532199807
+      },
+      "macro_ovr_auc": 0.6563055523003621
+    },
+    {
+      "fold": 4,
+      "train_rows": 124167,
+      "valid_rows": 31065,
+      "valid_start": "2026-03-15T08:19:59.999000+00:00",
+      "valid_end": "2026-04-20T07:09:59.999000+00:00",
+      "auc_by_class": {
+        "-1": 0.6545610668222884,
+        "0": 0.710835620432497,
+        "1": 0.7030189299574066
+      },
+      "macro_ovr_auc": 0.6894718724040642
+    },
+    {
+      "fold": 5,
+      "train_rows": 124242,
+      "valid_rows": 31062,
+      "valid_start": "2026-04-20T07:14:59.999000+00:00",
+      "valid_end": "2026-05-26T05:59:59.999000+00:00",
+      "auc_by_class": {
+        "-1": 0.7175538565758443,
+        "0": 0.7336960548817163,
+        "1": 0.735446469741312
+      },
+      "macro_ovr_auc": 0.7288987937329575
+    }
+  ],
+  "mean_auc_by_class": {
+    "-1": 0.6969754521848853,
+    "0": 0.7500128059625368,
+    "1": 0.7222317599887033
+  },
+  "best_class_auc": 0.7500128059625368,
+  "model_params": {
+    "objective": "multiclass",
+    "num_class": 3,
+    "n_estimators": 450,
+    "learning_rate": 0.035,
+    "num_leaves": 31,
+    "max_depth": -1,
+    "min_child_samples": 80,
+    "subsample": 0.85,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.85,
+    "reg_alpha": 0.05,
+    "reg_lambda": 1.0,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  },
+  "data_source": "binance_connector",
+  "calibration": {
+    "fold": 5,
+    "down": {
+      "positive_rate": 0.023565771682441568,
+      "brier_before": 0.061751252363704004,
+      "brier_after": 0.02266472050766055,
+      "samples": 31062,
+      "reliability_before": [
+        {
+          "bin_left": 0.0,
+          "bin_right": 0.1,
+          "mean_predicted": 0.0472836659382775,
+          "observed_rate": 0.00515138772077376,
+          "count": 9512
+        },
+        {
+          "bin_left": 0.1,
+          "bin_right": 0.2,
+          "mean_predicted": 0.14804382509077366,
+          "observed_rate": 0.014936519790888723,
+          "count": 8034
+        },
+        {
+          "bin_left": 0.2,
+          "bin_right": 0.30000000000000004,
+          "mean_predicted": 0.24859714130892843,
+          "observed_rate": 0.03242295896012852,
+          "count": 6847
+        },
+        {
+          "bin_left": 0.30000000000000004,
+          "bin_right": 0.4,
+          "mean_predicted": 0.34525805111807595,
+          "observed_rate": 0.048329480983399876,
+          "count": 4759
+        },
+        {
+          "bin_left": 0.4,
+          "bin_right": 0.5,
+          "mean_predicted": 0.43607845613016005,
+          "observed_rate": 0.057464454976303314,
+          "count": 1688
+        },
+        {
+          "bin_left": 0.5,
+          "bin_right": 0.6000000000000001,
+          "mean_predicted": 0.5340524278879879,
+          "observed_rate": 0.06930693069306931,
+          "count": 202
+        },
+        {
+          "bin_left": 0.6000000000000001,
+          "bin_right": 0.7000000000000001,
+          "mean_predicted": 0.643216544067179,
+          "observed_rate": 0.0,
+          "count": 18
+        },
+        {
+          "bin_left": 0.7000000000000001,
+          "bin_right": 0.8,
+          "mean_predicted": 0.7392891986770768,
+          "observed_rate": 0.0,
+          "count": 2
+        }
+      ],
+      "reliability_after": [
+        {
+          "bin_left": 0.0,
+          "bin_right": 0.1,
+          "mean_predicted": 0.02343800373976401,
+          "observed_rate": 0.02343800373976401,
+          "count": 31018
+        },
+        {
+          "bin_left": 0.1,
+          "bin_right": 0.2,
+          "mean_predicted": 0.11363636363636359,
+          "observed_rate": 0.11363636363636363,
+          "count": 44
+        }
+      ]
+    },
+    "up": {
+      "positive_rate": 0.022535574013263796,
+      "brier_before": 0.05328168125483603,
+      "brier_after": 0.02155618198173277,
+      "samples": 31062,
+      "reliability_before": [
+        {
+          "bin_left": 0.0,
+          "bin_right": 0.1,
+          "mean_predicted": 0.049266866227610846,
+          "observed_rate": 0.007559301416282909,
+          "count": 11509
+        },
+        {
+          "bin_left": 0.1,
+          "bin_right": 0.2,
+          "mean_predicted": 0.14583842355452917,
+          "observed_rate": 0.014364890849451419,
+          "count": 8841
+        },
+        {
+          "bin_left": 0.2,
+          "bin_right": 0.30000000000000004,
+          "mean_predicted": 0.24697772513850688,
+          "observed_rate": 0.03170599891911367,
+          "count": 5551
+        },
+        {
+          "bin_left": 0.30000000000000004,
+          "bin_right": 0.4,
+          "mean_predicted": 0.3451185893088117,
+          "observed_rate": 0.04722617354196301,
+          "count": 3515
+        },
+        {
+          "bin_left": 0.4,
+          "bin_right": 0.5,
+          "mean_predicted": 0.4380494314746177,
+          "observed_rate": 0.08647450110864745,
+          "count": 1353
+        },
+        {
+          "bin_left": 0.5,
+          "bin_right": 0.6000000000000001,
+          "mean_predicted": 0.5304790125729674,
+          "observed_rate": 0.0948905109489051,
+          "count": 274
+        },
+        {
+          "bin_left": 0.6000000000000001,
+          "bin_right": 0.7000000000000001,
+          "mean_predicted": 0.6273922038555239,
+          "observed_rate": 0.05263157894736842,
+          "count": 19
+        }
+      ],
+      "reliability_after": [
+        {
+          "bin_left": 0.0,
+          "bin_right": 0.1,
+          "mean_predicted": 0.022206442450455104,
+          "observed_rate": 0.022206442450455104,
+          "count": 30982
+        },
+        {
+          "bin_left": 0.1,
+          "bin_right": 0.2,
+          "mean_predicted": 0.14999999999999997,
+          "observed_rate": 0.15,
+          "count": 80
+        }
+      ]
+    },
+    "reliability_diagram": "models/direction_gbm_20260526.reliability.png"
+  },
+  "artifacts": {
+    "model": "models/direction_gbm_20260526.pkl",
+    "meta": "models/direction_gbm_20260526.meta.json",
+    "log": "runs/train_direction_model_step6_20260526.log",
+    "reliability_diagram": "models/direction_gbm_20260526.reliability.png"
+  },
+  "notes": [
+    "Meta features are built with canonical long direction=1.",
+    "Intent-dependent risk fields are defaulted to zero for this direction model.",
+    "This script only trains artifacts and does not modify runtime trading paths."
+  ]
+}
